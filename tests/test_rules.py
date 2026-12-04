@@ -138,6 +138,24 @@ def test_kb_industry_report_name():
     assert kb_name_title(ipo, lookup) == ("케이엠에프", "케이엠에프: 고수익 발효사업에서", False)   # 상장 전이라 네이버에 없음
 
 
+def test_alphanumeric_stock_code():
+    # 신규 상장 종목은 영문이 섞인 코드(예: 아로마티카 0015N0)를 쓴다. 숫자 6자리만 받으면 리포트가 빠진다(2026-12-04 한경)
+    import re
+    from bs4 import BeautifulSoup
+    import fetch_hankyung
+    from common import CODE
+    for code in ("005930", "0015N0", "0103V0"):
+        assert re.fullmatch(CODE, code)
+    for bad in ("2026", "12345", "1234567", "ABCDEF", "abc123"):
+        assert not re.fullmatch(CODE, bad)
+    tr = BeautifulSoup(
+        "<table><tr><td>2026-12-04</td><td><a href='/analysis/downpdf?report_idx=1'>"
+        "아로마티카(0015N0) [탐방노트] 제품과 채널의 동반 확장</a></td><td>0</td><td>없음</td>"
+        "<td>홍길동</td><td>상상인증권</td></tr></table>", "html.parser").tr
+    p = fetch_hankyung._parse_row(tr)
+    assert (p["name"], p["code"], p["title"]) == ("아로마티카", "0015N0", "[탐방노트] 제품과 채널의 동반 확장")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

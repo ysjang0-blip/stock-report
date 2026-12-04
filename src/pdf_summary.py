@@ -16,7 +16,7 @@ from common import get
 SKIP = re.compile(
     r"Appendix|Compliance|본 (자료|조사분석)|투자판단|무단|저작권|Analyst|애널리스트|RA\b|"
     r"@|\.com|Tel|☎|Research|리서치센터|Company (Report|Note|Update|Analysis)|기업분석|"
-    r"^(Financial|Stock|Key|Consensus|Market|Price) Data$|^\(?\d{6}\)?$|^[\d,.%()\s/+\-원배조억]+$"
+    r"^(Financial|Stock|Key|Consensus|Market|Price) Data$|^\(?\d[0-9A-Z]{5}\)?$|^[\d,.%()\s/+\-원배조억]+$"
 )
 
 

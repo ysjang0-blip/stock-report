@@ -1,7 +1,7 @@
 """한경컨센서스 기업 리포트 목록 (작성자, 요약 bullet 포함)."""
 import re
 
-from common import get, soup as read_html, to_int
+from common import CODE, get, soup as read_html, to_int
 
 LIST_URL = "https://consensus.hankyung.com/analysis/list"
 BASE = "https://consensus.hankyung.com"
@@ -31,7 +31,7 @@ def _parse_row(tr):
     if len(td) < 6 or not td[1].a:
         return None
     full_title = td[1].a.get_text(strip=True)
-    m = re.match(r"^(.*?)\((\d{6})\)\s*(.*)$", full_title)
+    m = re.match(r"^(.*?)\((" + CODE + r")\)\s*(.*)$", full_title)
     if not m:
         return None
     name, code, title = m.group(1).strip(), m.group(2), m.group(3).strip()

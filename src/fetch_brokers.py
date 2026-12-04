@@ -21,7 +21,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import pdf_changes
-from common import HEADERS, soup as read_html, to_int
+from common import CODE, HEADERS, soup as read_html, to_int
 
 SLOW = 1.2          # NH·한국투자·다올 요청 간격(초)
 
@@ -235,7 +235,7 @@ def fetch_kis(since, until, skip=()):
 
     out = []
     for it in items:
-        m = re.match(r"(.+?)\s*\((\d{6})\)\s*[:\-–]?\s*(.*)", it["title"])
+        m = re.match(r"(.+?)\s*\((" + CODE + r")\)\s*[:\-–]?\s*(.*)", it["title"])
         if not m or re.match(r"AI(R|\s*실적속보)", it["title"]):   # 산업·전략, AI 자동작성(AIR·AI 실적속보) 리포트는 제외
             continue
         rid = "kis:" + (re.search(r"id=(\d+)", it["url"]).group(1) if re.search(r"id=(\d+)", it["url"]) else it["title"])
@@ -343,7 +343,7 @@ def fetch_daol(since, until, skip=()):
         a = tr.select_one("a.del_w")
         if len(td) < 2 or not a:
             continue
-        m = re.match(r"(.+?)\s*\((\d{6})\)\s*-?\s*(.*)", a.get("title") or a.get_text(strip=True))
+        m = re.match(r"(.+?)\s*\((" + CODE + r")\)\s*-?\s*(.*)", a.get("title") or a.get_text(strip=True))
         dl = re.search(r"fn_download_before\('([^']+)',\s*'([^']+)',\s*'(\d+)'\)", a.get("href", ""))
         if not (m and dl):
             continue

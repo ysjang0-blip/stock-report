@@ -10,6 +10,9 @@ HEADERS = {
     )
 }
 
+# 종목코드: 6자리. 신규 상장 종목은 영문 대문자가 섞인다(예: 0015N0, 0103V0)
+CODE = r"\d[0-9A-Z]{5}"
+
 _session = requests.Session()
 _session.headers.update(HEADERS)
 
