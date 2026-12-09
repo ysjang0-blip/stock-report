@@ -165,3 +165,4 @@ run_at,date,mode,hankyung,naver,included,carried,pdf_read,pdf_judged,brokers,war
 2026-12-09 08:12,2026-12-09,main,2,6,11,0,8,3,KB증권:오류: ConnectTimeout NH투자증권:오류: SSLError 한국투자증권:3 다올투자증권:0,KB증권 수집 실패(오류: ConnectTimeout) — 사이트 변경·차단 의심 / NH투자증권 수집 실패(오류: SSLError) — 사이트 변경·차단 의심
 2026-12-09 17:01,2026-12-09,supplement,8,15,27,6,16,6,KB증권:8 NH투자증권:오류: SSLError 한국투자증권:3 다올투자증권:0,NH투자증권 수집 실패(오류: SSLError) — 사이트 변경·차단 의심
 2026-12-09 18:32,2026-12-09,supplement,8,15,29,6,16,6,KB증권:10 NH투자증권:오류: SSLError 한국투자증권:3 다올투자증권:0,NH투자증권 수집 실패(오류: SSLError) — 사이트 변경·차단 의심
+2026-12-10 08:11,2026-12-10,main,0,4,12,0,4,0,KB증권:4 NH투자증권:오류: SSLError 한국투자증권:1 다올투자증권:3,NH투자증권 수집 실패(오류: SSLError) — 사이트 변경·차단 의심
